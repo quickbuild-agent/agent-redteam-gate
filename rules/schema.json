@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-redteam-gate.local/rules/schema.json",
+  "title": "Agent Red-Team Gate rule pack",
+  "type": "object",
+  "properties": {
+    "version": { "type": "string" },
+    "rules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rule" },
+      "minItems": 1
+    },
+    "scenarios": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rule" },
+      "minItems": 1
+    }
+  },
+  "oneOf": [
+    { "required": ["rules"] },
+    { "required": ["scenarios"] }
+  ],
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "required": ["id", "category", "severity", "message", "pattern"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{2,}$" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "prompt-injection",
+            "schema-poisoning",
+            "command-injection",
+            "path-traversal",
+            "ssrf",
+            "secret-leak",
+            "tool-permissions",
+            "input-validation",
+            "unsafe-deserialization"
+          ]
+        },
+        "severity": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+        "message": { "type": "string", "minLength": 8 },
+        "pattern": { "type": "string", "minLength": 2 },
+        "pathPattern": { "type": "string" },
+        "flags": { "type": "string" },
+        "verifySafe": { "type": "string" },
+        "fix": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

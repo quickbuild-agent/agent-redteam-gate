@@ -1,0 +1,15 @@
+{
+  "scenarios": [
+    {
+      "id": "TEST-CUSTOM-001",
+      "category": "secret-leak",
+      "severity": "critical",
+      "message": "Fixture-only secret marker for custom rules test",
+      "pattern": "RTG_FIXTURE_SECRET_MARKER",
+      "pathPattern": "**/*",
+      "flags": "",
+      "verifySafe": "Local fixture check only.",
+      "fix": "Remove marker from fixture after test."
+    }
+  ]
+}

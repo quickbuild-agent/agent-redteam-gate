@@ -1,0 +1,41 @@
+name: Agent Red-Team Gate
+description: Static security scan for MCP servers and AI agents (free sample + paid full report)
+inputs:
+  target:
+    description: Path to MCP server or agent repo to scan
+    required: false
+    default: '.'
+  api_url:
+    description: Agent Red-Team Gate API base URL (unlock full 50-scenario report)
+    required: false
+    default: 'https://agent-redteam-gate.quynguyenbac.workers.dev'
+  tx_hash:
+    description: Optional Base USDC payment tx hash (0x…) to unlock full scan via API
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Free static scan
+      shell: bash
+      run: |
+        set -euo pipefail
+        OUT="$(node "${{ github.action_path }}/bin/redteam-gate.mjs" scan "${{ inputs.target }}" --mode free --json)"
+        echo "$OUT"
+        {
+          echo "## Agent Red-Team Gate (free scan)"
+          echo ""
+          echo "**Target:** \`${{ inputs.target }}\`"
+          echo ""
+          SAMPLE="$(echo "$OUT" | node -e "let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{const j=JSON.parse(d);const s=j.sample;if(!s){console.log('No findings in free sample.');process.exit(0)}console.log(\`### Top finding\n- **[\${s.severity}] \${s.ruleId}** — \${s.file}:\${s.line}\n- \${s.message}\n- \\\`\${String(s.snippet||'').slice(0,120)}\\\`\n\`);console.log(\`\n**Summary:** \${j.totalFindings??0} finding(s); \${j.lockedFindings??0} more locked in free mode.\`);});")"
+          echo "$SAMPLE"
+          echo ""
+          echo "### Unlock full report (50 scenarios)"
+          echo "Pay **2 USDC on Base** for the complete static analysis report:"
+          echo "- Web: [${{ inputs.api_url }}](${{ inputs.api_url }})"
+          if [ -n "${{ inputs.tx_hash }}" ]; then
+            echo "- Tx hash provided — use the web UI or \`POST ${{ inputs.api_url }}/api/scan/full\` with your repo and payment."
+          fi
+          echo ""
+          echo "_Static analysis only — no runtime exploit execution._"
+        } >> "$GITHUB_STEP_SUMMARY"
