@@ -26,7 +26,7 @@ npx redteam-gate scan . --mode full --rules ./rules/scenarios-50.json
 ### GitHub Action
 
 ```yaml
-- uses: ./path-to-agent-redteam-gate   # or your fork after publish
+- uses: quickbuild-agent/agent-redteam-gate@main
   with:
     target: .
 ```
