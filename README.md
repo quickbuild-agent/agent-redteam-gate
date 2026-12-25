@@ -13,16 +13,18 @@ Open the hosted site, paste a public GitHub repo URL or upload files, and run a 
 ### Local CLI (&lt;30s)
 
 ```bash
+git clone https://github.com/quickbuild-agent/agent-redteam-gate
+cd agent-redteam-gate
 npm install
-npx redteam-gate scan ./your-mcp-repo --mode free
+node bin/redteam-gate.mjs scan ./your-mcp-repo --mode free --json
 # Full local report (all rules, no paywall in CLI):
-npx redteam-gate scan ./your-mcp-repo --mode full
+node bin/redteam-gate.mjs scan ./your-mcp-repo --mode full --json
 ```
 
 Custom rule pack:
 
 ```bash
-npx redteam-gate scan . --mode full --rules ./rules/scenarios-50.json
+node bin/redteam-gate.mjs scan . --mode full --rules ./rules/scenarios-50.json
 ```
 
 ### GitHub Action
@@ -31,6 +33,7 @@ npx redteam-gate scan . --mode full --rules ./rules/scenarios-50.json
 - uses: quickbuild-agent/agent-redteam-gate@main
   with:
     target: .
+    api_url: https://agent-redteam-gate.quynguyenbac.workers.dev
 ```
 
 The action runs the **free** scan, writes the top finding and summary to the job summary, and links to unlock the **full 50-scenario** report on the hosted API.

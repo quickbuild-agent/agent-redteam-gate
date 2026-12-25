@@ -1,6 +1,6 @@
 {
   "name": "agent-redteam-gate",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Defensive static security scanner for MCP servers and AI agents",
   "type": "module",
   "license": "MIT",

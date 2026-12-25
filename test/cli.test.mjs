@@ -30,6 +30,10 @@ test('CLI free mode completes under 30s with sample finding', () => {
   assert.equal(j.sample.severity, 'critical');
   assert.ok(j.lockedFindings >= 1);
   assert.equal(j.unlock.amountAtomic, '2000000');
+  const hint = j.unlock.hint || '';
+  assert.match(hint, /ko-fi\.com\/quynb51448/i);
+  assert.match(hint, /X-API-Key/i);
+  assert.match(hint, /x402|USDC/i);
 });
 
 test('CLI full mode returns stats and multiple findings', () => {

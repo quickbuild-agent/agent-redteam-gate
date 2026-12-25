@@ -24,6 +24,7 @@ jobs:
       - name: Run redteam-gate (free mode)
         uses: ./
         with:
-          mode: free
-          paths: .
-          fail-on: high
+          target: .
+          api_url: https://agent-redteam-gate.quynguyenbac.workers.dev
+          tx_hash: ''
+          api_key: ''

@@ -156,7 +156,8 @@ export function formatFreeResponse(findings) {
       amountAtomic: PAYMENT.amountAtomic,
       network: PAYMENT.network,
       payTo: PAYMENT.payTo,
-      hint: 'Pay 2 USDC on Base via x402 or direct USDC transfer, then call POST /api/scan/full.',
+      hint:
+        'Full scan unlock: (1) Ko-fi Card/PayPal — $2 = 1 Full Scan / $5 = 3 Full Scans at https://ko-fi.com/quynb51448; paste your arg_... key in the Ko-fi Message, then POST /api/scan/full with header X-API-Key: arg_... (2) x402 Base USDC — pay $2 USDC on Base via x402 or direct USDC transfer to payTo, then POST /api/scan/full.',
     },
   };
 }
